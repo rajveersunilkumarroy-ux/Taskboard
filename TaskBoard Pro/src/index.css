@@ -1,0 +1,123 @@
+/* Global styles: colours, fonts and a small reset.
+   Colours are CSS variables, so the dark theme only has to change the variables. */
+
+:root {
+  --bg: #eef0fb;
+  --surface: rgba(255, 255, 255, 0.72);   /* see-through white for the "glass" look */
+  --surface-solid: #ffffff;
+  --surface-2: rgba(238, 240, 251, 0.85);
+  --text: #171a33;
+  --text-muted: #5f6487;
+  --border: rgba(120, 128, 190, 0.22);
+  --primary: #6366f1;
+  --primary-2: #a855f7;                     /* second colour for gradients */
+  --primary-soft: rgba(99, 102, 241, 0.14);
+  --gradient: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+  --gradient-strong: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); /* same in both themes, so white text stays readable */
+  --high: #f43f5e;
+  --high-soft: rgba(244, 63, 94, 0.13);
+  --medium: #f59e0b;
+  --medium-soft: rgba(245, 158, 11, 0.15);
+  --low: #10b981;
+  --low-soft: rgba(16, 185, 129, 0.14);
+  --danger: #ef4444;
+  --shadow-sm: 0 1px 2px rgba(30, 30, 80, 0.06), 0 2px 8px rgba(30, 30, 80, 0.05);
+  --shadow: 0 2px 4px rgba(30, 30, 80, 0.05), 0 12px 32px rgba(60, 60, 140, 0.1);
+  --shadow-lg: 0 10px 20px rgba(30, 30, 80, 0.08), 0 24px 48px rgba(80, 70, 180, 0.18);
+  --radius: 18px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);   /* fast start, soft stop: feels smooth */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1); /* goes a bit past, then settles */
+  --font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+/* When App sets <html data-theme="dark">, these values win. */
+[data-theme='dark'] {
+  --bg: #0b0d1a;
+  --surface: rgba(24, 27, 48, 0.72);
+  --surface-solid: #181b30;
+  --surface-2: rgba(35, 39, 66, 0.8);
+  --text: #eef0ff;
+  --text-muted: #a2a7cc;
+  --border: rgba(140, 150, 230, 0.16);
+  --primary: #818cf8;
+  --primary-2: #c084fc;
+  --primary-soft: rgba(129, 140, 248, 0.16);
+  --high: #fb7185;
+  --high-soft: rgba(251, 113, 133, 0.16);
+  --medium: #fbbf24;
+  --medium-soft: rgba(251, 191, 36, 0.14);
+  --low: #34d399;
+  --low-soft: rgba(52, 211, 153, 0.14);
+  --danger: #f87171;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.35), 0 24px 48px rgba(40, 30, 120, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* width includes padding and border: easier sizing */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.5s var(--ease), color 0.5s var(--ease); /* smooth theme change */
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Keyboard users can see where they are */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Nicer scrollbar in Chrome and Edge */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: var(--primary-soft); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* Accessibility: some people turn off animations in Windows or phone settings.
+   We respect that. Durations become almost zero (not "none"), so the
+   animationend event still fires and deleting a card still works. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
