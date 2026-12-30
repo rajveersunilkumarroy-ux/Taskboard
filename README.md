@@ -4,8 +4,7 @@ A Kanban-style task manager built with **React**, **JavaScript** and **plain CSS
 Add tasks, move them from *To do* to *In progress* to *Done* (with buttons or drag and drop), search and filter them, and switch between light and dark themes.
 Everything is saved in the browser with `localStorage`, so there is no backend and no sign-up.
 
-![TaskBoard Pro in light mode](docs/screenshot-light.png)
-
+ 
 ## Features
 
 - Add, edit and delete tasks with a title, description, priority and due date
@@ -69,14 +68,6 @@ src/
     ├── TaskCard.jsx         # one task with its buttons, drag and delete animations
     └── Toast.jsx            # small message that hides itself after 2.5 s
 ```
-
-## Dark mode
-
-![TaskBoard Pro in dark mode](docs/screenshot-dark.png)
-
-## Dragging a card, with a toast message
-
-![Dragging a card over a column](docs/screenshot-drag-toast.png)
 
 ## What I would add next
 
